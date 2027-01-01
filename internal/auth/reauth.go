@@ -76,6 +76,7 @@ func (h *handler) reauthenticate(w http.ResponseWriter, r *http.Request) error {
 		if err != nil {
 			return h.reject(r, a, "The passkey response was malformed.", errPasskeyRejected)
 		}
+		c.Session.UserVerification = protocol.VerificationRequired
 		cred, err := h.wa.ValidateLogin(waUser{u, creds}, *c.Session, parsed)
 		if err != nil {
 			return h.reject(r, a, "The passkey signature could not be verified.", errPasskeyRejected)

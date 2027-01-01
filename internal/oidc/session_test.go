@@ -98,7 +98,7 @@ func newHarness(t *testing.T, policy access.Engine) *harness {
 
 func (h *harness) session(u store.User, method string) (store.Session, string) {
 	h.t.Helper()
-	sess, token, err := h.st.CreateSession(context.Background(), store.NewSession{UserID: u.ID, Method: method})
+	sess, token, err := h.st.CreateSession(context.Background(), store.NewSession{UserID: u.ID, Method: method, SecondFactor: method == "passkey" || method == "security-key"})
 	if err != nil {
 		h.t.Fatal(err)
 	}

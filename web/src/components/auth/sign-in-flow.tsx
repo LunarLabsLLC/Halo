@@ -247,7 +247,8 @@ export function SignInFlow({
       if (attempt.current !== controller) return;
       attempt.current = null;
       if (expired(error)) return setStep("expired");
-      if (!cancelled(error)) setNotice(describeFailure(error));
+      if (kind === "security-key" && error instanceof DOMException && error.name === "NotAllowedError") setNotice(messages.securityKeyHelp);
+      else if (!cancelled(error)) setNotice(describeFailure(error));
       back();
     }
   }
@@ -418,7 +419,7 @@ export function SignInFlow({
   );
 
   const alert = notice ? (
-    <div role="alert" lang="en" className="flex items-start gap-3 rounded-md border border-danger/20 bg-danger-container p-4">
+    <div role="alert" lang={locale} className="flex items-start gap-3 rounded-md border border-danger/20 bg-danger-container p-4">
       <CircleAlert aria-hidden="true" size={20} strokeWidth={1.75} className="mt-px shrink-0 text-danger" />
       <p className="text-body-sm text-fg-2">{notice}</p>
     </div>

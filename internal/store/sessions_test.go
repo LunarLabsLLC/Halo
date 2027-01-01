@@ -1,12 +1,68 @@
 package store_test
 
 import (
+	"context"
+	"slices"
 	"strings"
 	"testing"
 	"time"
 
 	"halo/internal/store"
+	"halo/internal/testdb"
 )
+
+func TestSessionAMR(t *testing.T) {
+	for _, c := range []struct {
+		method       string
+		secondFactor bool
+		want         []string
+	}{
+		{"passkey", false, []string{"hwk"}},
+		{"passkey", true, []string{"hwk", "mfa"}},
+		{"security-key", false, []string{"hwk"}},
+		{"security-key", true, []string{"hwk", "mfa"}},
+		{"password", false, []string{"pwd"}},
+		{"password", true, []string{"pwd", "otp", "mfa"}},
+	} {
+		if got := (store.Session{Method: c.method, SecondFactor: c.secondFactor}).AMR(); !slices.Equal(got, c.want) {
+			t.Errorf("%s with second factor %t: got %v, want %v", c.method, c.secondFactor, got, c.want)
+		}
+	}
+}
+
+func TestDeviceSessionAMR(t *testing.T) {
+	st := testdb.New(t)
+	ctx := context.Background()
+	u, err := st.CreateUser(ctx, store.NewUser{Email: "ada@example.com", Name: "Ada"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct {
+		code string
+		amr  []string
+	}{
+		{"verified", []string{"hwk", "mfa"}},
+		{"unverified", []string{"hwk"}},
+	} {
+		key := []byte(c.code)
+		if err := st.CreateDeviceAuthorization(ctx, key, store.DeviceAuthorization{UserCode: c.code, ClientID: "test", ExpiresAt: time.Now().Add(time.Minute)}); err != nil {
+			t.Fatal(err)
+		}
+		if err := st.DecideDeviceAuthorization(ctx, c.code, true, u.ID, "passkey", c.amr, time.Now()); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := st.CreateDeviceSession(ctx, key, time.Now().Add(time.Hour)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	sessions, err := st.ListSessions(ctx, u.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(sessions) != 2 || !slices.ContainsFunc(sessions, func(s store.Session) bool { return slices.Equal(s.AMR(), []string{"hwk"}) }) || !slices.ContainsFunc(sessions, func(s store.Session) bool { return slices.Equal(s.AMR(), []string{"hwk", "mfa"}) }) {
+		t.Fatalf("device session methods: %+v", sessions)
+	}
+}
 
 func TestSessionLimitFor(t *testing.T) {
 	s := store.Settings{SessionLimit: 4, SessionLimitGroups: []store.GroupSessionLimit{{GroupID: "grp_staff", Limit: 10}, {GroupID: "grp_kiosk", Limit: 1}}}

@@ -73,8 +73,10 @@ func scanSession(row rowScanner) (Session, error) {
 
 func (s Session) AMR() []string {
 	switch {
-	case s.Method == "passkey" || s.Method == "security-key":
+	case (s.Method == "passkey" || s.Method == "security-key") && s.SecondFactor:
 		return []string{"hwk", "mfa"}
+	case s.Method == "passkey" || s.Method == "security-key":
+		return []string{"hwk"}
 	case s.Method == "federated":
 		return []string{"fed"}
 	case s.Method == "certificate":

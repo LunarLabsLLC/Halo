@@ -38,8 +38,8 @@ func (s *Store) revokeSessions(ctx context.Context, where string, args ...any) (
 
 func (s *Store) CreateDeviceSession(ctx context.Context, deviceCodeHash []byte, expires time.Time) (string, error) {
 	sessionID := id.New("ses")
-	err := s.db.QueryRow(ctx, `insert into sessions (id, token_hash, user_id, method, ip, user_agent, client_id, expires_at)
-		select $1, $2, user_id, method, ip, user_agent, client_id, $4 from device_authorizations where device_code_hash = $3 and user_id is not null and method is not null
+	err := s.db.QueryRow(ctx, `insert into sessions (id, token_hash, user_id, method, second_factor, ip, user_agent, client_id, expires_at)
+		select $1, $2, user_id, method, 'mfa' = any(amr), ip, user_agent, client_id, $4 from device_authorizations where device_code_hash = $3 and user_id is not null and method is not null
 		returning id`, sessionID, secret.Hash(secret.Token(32)), deviceCodeHash, expires).Scan(&sessionID)
 	return sessionID, notFound(err)
 }

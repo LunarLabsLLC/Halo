@@ -62,7 +62,7 @@ func Register(mux *http.ServeMux, d httpx.Deps) error {
 		RPID:                   d.Config.Hostname(),
 		RPDisplayName:          "Halo",
 		RPOrigins:              []string{d.Config.Issuer()},
-		AuthenticatorSelection: protocol.AuthenticatorSelection{UserVerification: protocol.VerificationPreferred},
+		AuthenticatorSelection: protocol.AuthenticatorSelection{UserVerification: protocol.VerificationRequired},
 	})
 	if err != nil {
 		return err

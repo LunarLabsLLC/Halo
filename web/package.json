@@ -1,7 +1,7 @@
 {
   "name": "@halo/web",
   "private": true,
-  "license": "Apache-2.0",
+  "license": "SEE LICENSE IN ../LICENSE",
   "scripts": {
     "dev": "next dev --port 3200",
     "build": "next build",

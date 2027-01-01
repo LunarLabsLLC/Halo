@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/LunarLabsLLC/Halo/releases/latest"><img src="https://img.shields.io/github/v/release/LunarLabsLLC/Halo?style=flat&amp;label=release&amp;labelColor=2a2724" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-57534d?style=flat&amp;labelColor=2a2724" alt="Apache 2.0 license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-LOSL--1.0-57534d?style=flat&amp;labelColor=2a2724" alt="LOSL 1.0 license"></a>
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@ Use passkeys and security keys, connect apps over OpenID Connect or SAML, and ma
 
 ## Why Halo
 
-Halo is a fit for teams that want app sign-in, workforce access reviews, and Linux host access tied to the same directory. You can run that stack on your own infrastructure under Apache-2.0 or use invite-only Halo Cloud.
+Halo is a fit for teams that want app sign-in, workforce access reviews, and Linux host access tied to the same directory. You can run that stack on your own infrastructure under the LOSL or use invite-only Halo Cloud.
 
 - **Approve, review, and expire access.** People request time-limited access packages. Reviewers can remove stale group access when a review closes, and lifecycle rules update membership as people join, change roles, or leave. [Governance guide](https://halo.lunarlabs.dev/docs/governance)
 - **Use directory groups for apps and servers.** Assign apps, sync people and groups over SCIM or LDAP, and map group memberships to short-lived SSH certificates, Linux accounts, and sudo rules. [Provisioning](https://halo.lunarlabs.dev/docs/provisioning) · [Infrastructure access](https://halo.lunarlabs.dev/docs/infrastructure-access)
@@ -706,6 +706,6 @@ Halo stores session tokens, client secrets, API keys and refresh tokens only as 
 
 ## License
 
-Halo is licensed under the [Apache License 2.0](LICENSE). Two React Bits components in `web/src/components/reactbits/` keep their own MIT + Commons Clause terms; [NOTICE](NOTICE) has the details.
+Halo is licensed under the [LunarLabs Open Source License (LOSL) 1.0](LICENSE). Two React Bits components in `web/src/components/reactbits/` keep their own MIT + Commons Clause terms; [NOTICE](NOTICE) has the details.
 
 Halo is a Lunar Labs project.

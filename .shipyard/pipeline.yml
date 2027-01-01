@@ -7,6 +7,10 @@ on:
       - main
   pull_request:
 
+concurrency:
+  group: "{event}:{ref}"
+  cancel-in-progress: true
+
 jobs:
   go:
     runner:

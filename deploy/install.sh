@@ -4,7 +4,7 @@ set -eu
 version=0.1.1
 raw=https://raw.githubusercontent.com/LunarLabsLLC/Halo
 releases=https://github.com/LunarLabsLLC/Halo/releases
-guide=https://halo.scala.gg/docs/self-hosting
+guide=https://halo.lunarlabs.dev/docs/self-hosting
 
 if [ -t 1 ] && [ "${TERM:-dumb}" != dumb ]; then tty=1; else tty=; fi
 if [ -n "$tty" ] && [ -z "${NO_COLOR:-}" ]; then
@@ -118,7 +118,7 @@ fetch() {
 }
 
 compose() {
-  [ -f "$dir/.env" ] || fail "Halo is not installed in $dir. Install it with: curl -fsSL https://halo.scala.gg/install.sh | sh"
+  [ -f "$dir/.env" ] || fail "Halo is not installed in $dir. Install it with: curl -fsSL https://halo.lunarlabs.dev/install.sh | sh"
   docker compose --project-directory "$dir" -f "${compose_file:-$dir/compose.yml}" "$@"
 }
 

@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- The website, documentation and installer are now at [halo.lunarlabs.dev](https://halo.lunarlabs.dev).
 - Halo is now a Lunar Labs project. The email footer reads “Halo by Lunar Labs” and links to the `LunarLabsLLC/Halo` repository.
 - The Terraform provider address is `lunarlabsllc/halo` instead of `scalastudios/halo`. Update `source` and any development override, then run `terraform state replace-provider scalastudios/halo lunarlabsllc/halo`.
 

@@ -70,7 +70,7 @@ func TestPushGateway(t *testing.T) {
 	t.Setenv("HALO_DEV", "")
 	t.Setenv("HALO_PUSH_GATEWAY", "")
 	os.Unsetenv("HALO_PUSH_GATEWAY")
-	if cfg, err := Load(); err != nil || cfg.PushGateway != "https://push.scala.gg" {
+	if cfg, err := Load(); err != nil || cfg.PushGateway != "https://push.lunarlabs.dev" {
 		t.Fatalf("unset: %q %v", cfg.PushGateway, err)
 	}
 	for value, want := range map[string]string{"": "", "https://push.example.com/": "https://push.example.com", "http://push.example.com": "error", "https://push.example.com/v1": "error"} {

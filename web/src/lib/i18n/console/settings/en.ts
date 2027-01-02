@@ -474,7 +474,7 @@ export const en = {
     turnedOff: "Push notifications turned off",
     save: "Save push notifications",
     gateway: (address: string) => `Notifications go through the push gateway at ${address}.`,
-    noGateway: "HALO_PUSH_GATEWAY is empty, so this server sends no push notifications. Set it to https://push.scala.gg, or remove it to use that default.",
+    noGateway: "HALO_PUSH_GATEWAY is empty, so this server sends no push notifications. Set it to https://push.lunarlabs.dev, or remove it to use that default.",
     readOnly: "Only security and global administrators can change push notifications.",
   },
   signUp: {

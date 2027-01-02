@@ -207,11 +207,11 @@ func Load() (Config, error) {
 
 	gateway, set := os.LookupEnv("HALO_PUSH_GATEWAY")
 	if !set {
-		gateway = "https://push.scala.gg"
+		gateway = "https://push.lunarlabs.dev"
 	}
 	cfg.PushGateway = strings.TrimRight(strings.TrimSpace(gateway), "/")
 	if u, err := url.Parse(cfg.PushGateway); cfg.PushGateway != "" && (err != nil || u.Host == "" || u.Path != "" || u.Scheme != "https" && !(cfg.Dev && u.Scheme == "http")) {
-		problems = append(problems, "HALO_PUSH_GATEWAY must be an https address without a path, such as https://push.scala.gg, or empty to turn push notifications off")
+		problems = append(problems, "HALO_PUSH_GATEWAY must be an https address without a path, such as https://push.lunarlabs.dev, or empty to turn push notifications off")
 	}
 
 	cfg.KMS, problems = loadKMS(cfg.Dev, problems)

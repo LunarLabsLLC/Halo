@@ -490,7 +490,7 @@ export const es: typeof en = {
     turnedOff: "Notificaciones push desactivadas",
     save: "Guardar notificaciones push",
     gateway: (address: string) => `Las notificaciones pasan por la pasarela push en ${address}.`,
-    noGateway: "HALO_PUSH_GATEWAY está vacío, así que este servidor no envía notificaciones push. Defínelo como https://push.scala.gg, o quítalo para usar ese valor predeterminado.",
+    noGateway: "HALO_PUSH_GATEWAY está vacío, así que este servidor no envía notificaciones push. Defínelo como https://push.lunarlabs.dev, o quítalo para usar ese valor predeterminado.",
     readOnly: "Solo los administradores de seguridad y los administradores globales pueden cambiar las notificaciones push.",
   },
   signUp: {

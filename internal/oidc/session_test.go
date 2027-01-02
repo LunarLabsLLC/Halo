@@ -84,7 +84,7 @@ func newHarness(t *testing.T, policy access.Engine) *harness {
 		t.Fatal(err)
 	}
 	withPush := deps
-	withPush.Config.PushGateway = "https://push.scala.gg"
+	withPush.Config.PushGateway = "https://push.lunarlabs.dev"
 	if err := push.Register(api, withPush); err != nil {
 		t.Fatal(err)
 	}

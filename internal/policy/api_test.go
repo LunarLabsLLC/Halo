@@ -647,7 +647,7 @@ func TestAuthMethodsReportPush(t *testing.T) {
 	public, _ := url.Parse("http://localhost:3200")
 	authn := &httpx.Auth{Store: st, Public: public, Dev: true}
 	mux := http.NewServeMux()
-	if err := policy.Register(mux, httpx.Deps{Config: config.Config{PublicURL: public, Dev: true, PushGateway: "https://push.scala.gg"}, Store: st, Auth: authn}); err != nil {
+	if err := policy.Register(mux, httpx.Deps{Config: config.Config{PublicURL: public, Dev: true, PushGateway: "https://push.lunarlabs.dev"}, Store: st, Auth: authn}); err != nil {
 		t.Fatal(err)
 	}
 	if body := decode[map[string]any](t, call(t, authn.Resolve(mux), "", "GET", "/api/v1/auth/methods", nil)); body["push"] != "full" {

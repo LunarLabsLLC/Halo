@@ -9330,7 +9330,7 @@ components:
               identityProofingKeySet: {type: boolean, description: An `identityProofingApiKey` is stored.}
               identityProofingWebhookSecretSet: {type: boolean, description: An `identityProofingWebhookSecret` is stored.}
               bucketConfigured: {type: boolean, description: '`HALO_S3_ENDPOINT` and the related variables are set, so `exportSchedule` can be turned on.'}
-              pushGateway: {type: string, description: 'The `HALO_PUSH_GATEWAY` address, `https://push.scala.gg` by default. Empty when push notifications are turned off for the server.'}
+              pushGateway: {type: string, description: 'The `HALO_PUSH_GATEWAY` address, `https://push.lunarlabs.dev` by default. Empty when push notifications are turned off for the server.'}
     ApiResourceResponse:
       description: The API resource.
       content:

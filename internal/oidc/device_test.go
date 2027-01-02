@@ -64,7 +64,7 @@ func newInfra(t *testing.T, policy access.Engine) *infra {
 	api := http.NewServeMux()
 	h.must(halooidc.Register(api, deps))
 	withPush := deps
-	withPush.Config.PushGateway = "https://push.scala.gg"
+	withPush.Config.PushGateway = "https://push.lunarlabs.dev"
 	h.must(push.Register(api, withPush))
 	api.Handle("GET /api/v1/me/probe", httpx.Handle(func(w http.ResponseWriter, r *http.Request) error {
 		u, _, err := httpx.RequireUser(r)

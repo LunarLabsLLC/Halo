@@ -109,7 +109,7 @@ func (f *fixture) gone(registrationID string) bool {
 }
 
 func TestRegistrationNeedsAMobileSession(t *testing.T) {
-	f := newFixture(t, "https://push.scala.gg")
+	f := newFixture(t, "https://push.lunarlabs.dev")
 	ctx := context.Background()
 	u, mobile := f.user("ada@example.com")
 	browser, cookie, err := f.st.CreateSession(ctx, store.NewSession{UserID: u.ID, Method: "passkey"})
@@ -168,7 +168,7 @@ func TestRegistrationNeedsAMobileSession(t *testing.T) {
 }
 
 func TestEndingSessionsRemovesRegistrations(t *testing.T) {
-	f := newFixture(t, "https://push.scala.gg")
+	f := newFixture(t, "https://push.lunarlabs.dev")
 	ctx := context.Background()
 	u, current := f.user("ada@example.com")
 	registered := func() (store.PushTarget, string) {

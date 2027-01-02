@@ -4,6 +4,13 @@ All notable changes to Halo are recorded in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Halo follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Changed
+
+- Halo is now a Lunar Labs project. The email footer reads “Halo by Lunar Labs” and links to the `LunarLabsLLC/Halo` repository.
+- The Terraform provider address is `lunarlabsllc/halo` instead of `scalastudios/halo`. Update `source` and any development override, then run `terraform state replace-provider scalastudios/halo lunarlabsllc/halo`.
+
 ## 0.10.1
 
 ### Security

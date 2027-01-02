@@ -1,7 +1,7 @@
 <h1 align="center"><img src=".github/assets/banner.png" alt="Halo — open-source identity and access management" width="100%"></h1>
 
 <p align="center">
-  <a href="https://github.com/ScalaStudios/Halo/releases/latest"><img src="https://img.shields.io/github/v/release/ScalaStudios/Halo?style=flat&amp;label=release&amp;labelColor=2a2724" alt="Latest release"></a>
+  <a href="https://github.com/LunarLabsLLC/Halo/releases/latest"><img src="https://img.shields.io/github/v/release/LunarLabsLLC/Halo?style=flat&amp;label=release&amp;labelColor=2a2724" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-LOSL--1.0-57534d?style=flat&amp;labelColor=2a2724" alt="LOSL 1.0 license"></a>
 </p>
 
@@ -11,17 +11,17 @@
   <a href="#why-halo">Why Halo</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#screenshots">Screenshots</a> ·
-  <a href="https://github.com/ScalaStudios/Halo/releases">Releases</a>
+  <a href="https://github.com/LunarLabsLLC/Halo/releases">Releases</a>
 </p>
 
 ## Identity and access for apps and infrastructure
 
-Halo is an open-source identity and access management platform from Scala Studios. People sign in to their apps with one account. Administrators manage access from a shared directory and review who still needs it.
+Halo is an open-source identity and access management platform from Lunar Labs. People sign in to their apps with one account. Administrators manage access from a shared directory and review who still needs it.
 
 Use passkeys and security keys, connect apps over OpenID Connect or SAML, and manage provisioning and access policies from the admin console. Run Halo on your own infrastructure or use invite-only Halo Cloud.
 
 > [!NOTE]
-> Halo is in active development. The API and configuration may change before 1.0. See the [latest release](https://github.com/ScalaStudios/Halo/releases/latest) for release notes and image versions.
+> Halo is in active development. The API and configuration may change before 1.0. See the [latest release](https://github.com/LunarLabsLLC/Halo/releases/latest) for release notes and image versions.
 
 ## Why Halo
 
@@ -78,14 +78,14 @@ docker compose up -d --no-deps halo-server halo-web
 
 ### Halo Cloud
 
-Scala Studios manages the installation, database, backups, and upgrades. You manage your directory, applications, and access policies. Halo Cloud is invite-only. [See plans and sign in](https://halo.scala.gg/cloud).
+Lunar Labs manages the installation, database, backups, and upgrades. You manage your directory, applications, and access policies. Halo Cloud is invite-only. [See plans and sign in](https://halo.scala.gg/cloud).
 
 ### Run from source
 
 To work on Halo or try it on your own computer, you need Go 1.27, [Bun](https://bun.sh) 1.3 or Node.js 22, and Docker.
 
 ```bash
-git clone https://github.com/ScalaStudios/Halo.git && cd Halo
+git clone https://github.com/LunarLabsLLC/Halo.git && cd Halo
 docker compose -f compose.dev.yml up -d
 cp .env.example .env
 ```
@@ -455,7 +455,7 @@ Self-hosted Halo runs on your own infrastructure and needs no external service. 
 - **Back up two things.** The database, and `HALO_SECRET_KEY`, which encrypts signing keys and other stored secrets. A backup cannot be restored without the key that was in use when it was taken.
 - **One server or several.** A single Halo server is enough for most organizations. To keep sign-in working through restarts, upgrades and host failures, run several, as [Running several instances](#running-several-instances) describes.
 - **Email is optional.** Without an SMTP server, administrators pass invite and reset links on themselves. With one, Halo emails them, and people can sign in with magic links.
-- **Push notifications.** Halo tells approvers in the Halo app for iOS when an access request waits on them, through Scala's push gateway at `https://push.scala.gg`, which holds the key Apple requires. The gateway receives Halo's address, the event type, the request ID, how long the access would last and how many requests wait, and, unless **Push notifications** under Settings, Security says without names, the requester's name and the package. It never receives the justification. Set `HALO_PUSH_GATEWAY` to another gateway's address, or to an empty value to send nothing.
+- **Push notifications.** Halo tells approvers in the Halo app for iOS when an access request waits on them, through Lunar Labs' push gateway at `https://push.scala.gg`, which holds the key Apple requires. The gateway receives Halo's address, the event type, the request ID, how long the access would last and how many requests wait, and, unless **Push notifications** under Settings, Security says without names, the requester's name and the package. It never receives the justification. Set `HALO_PUSH_GATEWAY` to another gateway's address, or to an empty value to send nothing.
 - **Calls to private addresses.** Webhooks, hooks, upstream identity providers and workload identity issuers must be on public addresses: Halo refuses private, loopback and link-local addresses there and follows no redirects. To reach services on your own network, such as an internal Keycloak, list their address ranges in `HALO_OUTBOUND_ALLOW`, for example `10.20.0.0/16,192.168.5.10/32`.
 - **Kubernetes.** A Helm chart in [`deploy/helm/halo`](deploy/helm/halo) deploys the server and the web interface, with an optional PostgreSQL, and reads `HALO_SECRET_KEY` and the database URL from an existing Secret. [Its README](deploy/helm/halo/README.md) covers installation and upgrades.
 
@@ -674,9 +674,9 @@ PKCS #11 needs cgo and a server built with `CGO_ENABLED=1 go build -tags pkcs11 
 
 ## Roadmap and limitations
 
-- Each Halo installation serves one organization. You can run [several server instances](#running-several-instances) against the same database. Follow [multi-organization support](https://github.com/ScalaStudios/Halo/issues/25) for shared installations.
-- FAPI 2.0 support is partial. Mutual TLS client authentication remains open in [#76](https://github.com/ScalaStudios/Halo/issues/76).
-- The [conformance report](CONFORMANCE.md) records the OpenID Foundation test results. OpenID certification and the [independent security audit](https://github.com/ScalaStudios/Halo/issues/28) remain open.
+- Each Halo installation serves one organization. You can run [several server instances](#running-several-instances) against the same database. Follow [multi-organization support](https://github.com/LunarLabsLLC/Halo/issues/25) for shared installations.
+- FAPI 2.0 support is partial. Mutual TLS client authentication remains open in [#76](https://github.com/LunarLabsLLC/Halo/issues/76).
+- The [conformance report](CONFORMANCE.md) records the OpenID Foundation test results. OpenID certification and the [independent security audit](https://github.com/LunarLabsLLC/Halo/issues/28) remain open.
 
 [CHANGELOG.md](CHANGELOG.md) records what has shipped.
 
@@ -696,11 +696,11 @@ The documentation lives at [halo.scala.gg/docs](https://halo.scala.gg/docs).
 
 ## Contributing
 
-Bug reports, fixes, documentation and features are welcome. Report bugs and propose features in [GitHub issues](https://github.com/ScalaStudios/Halo/issues), and open an issue before starting anything large, such as a new feature, a new dependency or a schema change. [CONTRIBUTING.md](CONTRIBUTING.md) covers the development setup, the checks CI runs and the code style, and [Architecture](https://halo.scala.gg/docs/architecture) maps the code. Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+Bug reports, fixes, documentation and features are welcome. Report bugs and propose features in [GitHub issues](https://github.com/LunarLabsLLC/Halo/issues), and open an issue before starting anything large, such as a new feature, a new dependency or a schema change. [CONTRIBUTING.md](CONTRIBUTING.md) covers the development setup, the checks CI runs and the code style, and [Architecture](https://halo.scala.gg/docs/architecture) maps the code. Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Security
 
-Report vulnerabilities privately through [GitHub's private vulnerability reporting](https://github.com/ScalaStudios/Halo/security/advisories/new), never in a public issue. [SECURITY.md](SECURITY.md) lists what to include and the response times to expect.
+Report vulnerabilities privately through [GitHub's private vulnerability reporting](https://github.com/LunarLabsLLC/Halo/security/advisories/new), never in a public issue. [SECURITY.md](SECURITY.md) lists what to include and the response times to expect.
 
 Halo stores session tokens, client secrets, API keys and refresh tokens only as SHA-256 hashes, encrypts signing keys and other stored secrets with AES-256-GCM, can keep that key wrapped by and the signing keys inside [Vault, a cloud KMS or an HSM](#keys-in-an-external-key-manager), writes every administrative change to the audit log in the same transaction, and refuses to start without HTTPS outside development. The [security model](https://halo.scala.gg/docs/security-model) explains each of these and lists the known limitations.
 
@@ -708,4 +708,4 @@ Halo stores session tokens, client secrets, API keys and refresh tokens only as 
 
 Halo is licensed under the [LunarLabs Open Source License (LOSL) 1.0](LICENSE). Two React Bits components in `web/src/components/reactbits/` keep their own MIT + Commons Clause terms; [NOTICE](NOTICE) has the details.
 
-Halo is a Scala Studios project.
+Halo is a Lunar Labs project.

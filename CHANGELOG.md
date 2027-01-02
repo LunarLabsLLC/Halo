@@ -4,6 +4,25 @@ All notable changes to Halo are recorded in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Halo follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.10.1
+
+### Security
+
+- Passkeys and security keys now require user verification: a PIN, fingerprint or face. Before this release, a key that answered to a touch alone could sign in, and Halo still reported `mfa` to applications. Halo now refuses an unverified response at registration, sign-in and fresh confirmation.
+- Halo reports `mfa` for a passkey or security key only after a verified sign-in. Sessions opened before the upgrade report `hwk` until the person signs in again. Signed tokens issued before the upgrade keep their claims until they expire.
+
+### Changed
+
+- A security key without a PIN or fingerprint can no longer sign in. The sign-in page explains how to continue: set a PIN on the key, use another method such as a recovery code, or ask an administrator for a new setup link. **Before you upgrade, check that at least one global administrator can sign in with a verified key or another allowed method.**
+- Container images are published to `ghcr.io/lunarlabsllc/halo-server` and `ghcr.io/lunarlabsllc/halo-web`. The Compose file and Helm chart use them. Versions up to 0.10.0 stay at `ghcr.io/scalastudios`.
+- Halo is licensed under the LunarLabs Open Source License 1.0 instead of Apache 2.0.
+
+### Fixed
+
+- `halo.sh update` finds new releases after the repository moved to `LunarLabsLLC`. The copy installed with 0.10.0 or earlier cannot update itself. Back up, then replace it once from your installation directory: `curl -fsSL https://raw.githubusercontent.com/LunarLabsLLC/Halo/v0.10.1/deploy/install.sh -o halo.sh && chmod 755 halo.sh && ./halo.sh update`.
+
+[Compare v0.10.0 with v0.10.1](https://github.com/LunarLabsLLC/Halo/compare/v0.10.0...v0.10.1)
+
 ## 0.10.0
 
 ### Added

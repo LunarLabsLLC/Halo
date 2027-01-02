@@ -2,8 +2,8 @@
 set -eu
 
 version=0.1.1
-raw=https://raw.githubusercontent.com/ScalaStudios/Halo
-releases=https://github.com/ScalaStudios/Halo/releases
+raw=https://raw.githubusercontent.com/LunarLabsLLC/Halo
+releases=https://github.com/LunarLabsLLC/Halo/releases
 guide=https://halo.scala.gg/docs/self-hosting
 
 if [ -t 1 ] && [ "${TERM:-dumb}" != dumb ]; then tty=1; else tty=; fi
@@ -205,8 +205,8 @@ latest_version() {
 compose_version() {
   images=$(compose config --images halo-server halo-web) || return 1
   printf '%s\n' "$images" | awk -F: '
-    /^ghcr\.io\/scalastudios\/halo-server:[0-9]+\.[0-9]+\.[0-9]+$/ {server=$2}
-    /^ghcr\.io\/scalastudios\/halo-web:[0-9]+\.[0-9]+\.[0-9]+$/ {web=$2}
+    /^ghcr\.io\/(scalastudios|lunarlabsllc)\/halo-server:[0-9]+\.[0-9]+\.[0-9]+$/ {server=$2}
+    /^ghcr\.io\/(scalastudios|lunarlabsllc)\/halo-web:[0-9]+\.[0-9]+\.[0-9]+$/ {web=$2}
     END {
       if (server == "" || web != server) exit 1
       print server

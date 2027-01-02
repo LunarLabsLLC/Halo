@@ -45,6 +45,11 @@ func TestReauthenticateWithPasskey(t *testing.T) {
 	e.expect(client(), "POST", "/api/v1/auth/passkey/finish", assert(ceremony, opts), http.StatusUnauthorized, "ERR_PASSKEY_REJECTED")
 
 	ceremony, opts = e.reauthBegin(c)
+	d.auth.Options.UserNotVerified = true
+	e.expect(c, "POST", "/api/v1/me/reauthenticate", assert(ceremony, opts), http.StatusUnauthorized, "ERR_PASSKEY_REJECTED")
+	d.auth.Options.UserNotVerified = false
+
+	ceremony, opts = e.reauthBegin(c)
 	if status := e.do(c, "POST", "/api/v1/me/reauthenticate", assert(ceremony, opts), nil); status != http.StatusNoContent {
 		t.Fatalf("reauthenticate: %d", status)
 	}

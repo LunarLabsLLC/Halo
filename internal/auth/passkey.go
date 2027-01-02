@@ -89,6 +89,7 @@ func (h *handler) passkeyFinish(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return h.reject(r, a, "The passkey response was malformed.", errPasskeyRejected)
 	}
+	c.Session.UserVerification = protocol.VerificationRequired
 	var stored store.WebAuthnCredential
 	_, cred, err := h.wa.ValidatePasskeyLogin(func(rawID, _ []byte) (webauthn.User, error) {
 		found, err := h.st.WebAuthnCredentialByCredentialID(ctx, rawID)
@@ -112,6 +113,7 @@ func (h *handler) passkeyFinish(w http.ResponseWriter, r *http.Request) error {
 	if cred.Authenticator.CloneWarning {
 		return h.reject(r, a, "The passkey's signature counter went backwards, so it may have been cloned.", errPasskeyRejected)
 	}
+	a.secondFactor = true
 	if err := h.st.TouchWebAuthnCredential(ctx, stored.ID, int64(cred.Authenticator.SignCount), cred.Flags.BackupState); err != nil {
 		return err
 	}
@@ -131,7 +133,7 @@ func (h *handler) registerBegin(w http.ResponseWriter, r *http.Request, u store.
 	selection := protocol.AuthenticatorSelection{
 		ResidentKey:        protocol.ResidentKeyRequirementRequired,
 		RequireResidentKey: protocol.ResidentKeyRequired(),
-		UserVerification:   protocol.VerificationPreferred,
+		UserVerification:   protocol.VerificationRequired,
 	}
 	if kind == "security-key" {
 		selection.AuthenticatorAttachment = protocol.CrossPlatform
@@ -163,6 +165,7 @@ func (h *handler) registerFinish(r *http.Request, u store.User, ceremonyID strin
 	if err != nil {
 		return store.WebAuthnCredential{}, errRegistration
 	}
+	c.Session.UserVerification = protocol.VerificationRequired
 	cred, err := h.wa.CreateCredential(waUser{user: u}, *c.Session, parsed)
 	if err != nil {
 		return store.WebAuthnCredential{}, errRegistration

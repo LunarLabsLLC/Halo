@@ -155,6 +155,45 @@ func (e *env) me(c *http.Client) (store.User, int) {
 	return u, e.do(c, "GET", "/api/v1/me", nil, &u)
 }
 
+func TestWebAuthnRequiresUserVerification(t *testing.T) {
+	e := newEnv(t)
+	ctx := context.Background()
+	u, err := e.st.CreateUser(ctx, store.NewUser{Email: "ada@example.com", Name: "Ada Lovelace"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	token, _, err := e.st.CreateEnrollmentToken(ctx, u.ID, "invite", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	d := &device{auth: virtualwebauthn.NewAuthenticatorWithOptions(virtualwebauthn.AuthenticatorOptions{UserNotVerified: true}), cred: virtualwebauthn.NewCredential(virtualwebauthn.KeyTypeEC2)}
+	begin := map[string]any{"token": token}
+	if status := e.register(client(), "/api/v1/auth/enroll", begin, map[string]any{"token": token}, d); status != http.StatusBadRequest {
+		t.Fatalf("registration without verification: %d", status)
+	}
+	d.auth.Options.UserNotVerified = false
+	if status := e.register(client(), "/api/v1/auth/enroll", begin, map[string]any{"token": token}, d); status != http.StatusOK {
+		t.Fatalf("registration with verification: %d", status)
+	}
+	d.auth.Options.UserNotVerified = true
+	if status, _, code := e.passkey(client(), d, d.cred, ""); status != http.StatusUnauthorized || code != "ERR_PASSKEY_REJECTED" {
+		t.Fatalf("sign-in without verification: %d %s", status, code)
+	}
+	d.auth.Options.UserNotVerified = false
+	if status, _, code := e.passkey(client(), d, d.cred, ""); status != http.StatusOK {
+		t.Fatalf("sign-in with verification: %d %s", status, code)
+	}
+	sessions, err := e.st.ListSessions(ctx, u.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !slices.ContainsFunc(sessions, func(s store.Session) bool {
+		return s.Method == "passkey" && slices.Equal(s.AMR(), []string{"hwk", "mfa"})
+	}) {
+		t.Fatalf("verified sign-in did not record MFA: %v", sessions)
+	}
+}
+
 func TestEnrollment(t *testing.T) {
 	e := newEnv(t)
 	ctx := context.Background()

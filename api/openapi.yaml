@@ -3,8 +3,8 @@ info:
   title: Halo management API
   version: 0.1.0
   license:
-    name: Apache-2.0
-    identifier: Apache-2.0
+    name: LunarLabs Open Source License 1.0
+    url: https://github.com/LunarLabsLLC/Halo/blob/main/LICENSE
   description: |
     The JSON API behind the Halo console and account portal. Anything the web interface does, a script can do with the same requests.
 

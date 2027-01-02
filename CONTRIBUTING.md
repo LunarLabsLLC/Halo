@@ -74,7 +74,7 @@ docker compose -f compose.dev.yml down -v && docker compose -f compose.dev.yml u
 
 ## Run the checks
 
-Run these before you open a pull request. CI runs the same five on every pull request and on every push to `main`, on Shipyard (`.shipyard/pipeline.yml`). The second needs cgo and a C compiler, because it checks the PKCS #11 code behind the `pkcs11` build tag.
+Run these before you open a pull request. CI runs the same five on every pull request and on every push to `main`, on GitHub Actions (`.github/workflows/ci.yml`). The second needs cgo and a C compiler, because it checks the PKCS #11 code behind the `pkcs11` build tag.
 
 ```bash
 go vet ./...
@@ -136,7 +136,7 @@ These rules apply everywhere:
 1. Open or find the issue for anything large and agree on the approach there.
 2. Branch from `main` and keep each pull request to one change.
 3. Add or update tests for any change in behaviour.
-4. When something users or operators see changes, add a line under **Unreleased** in [`CHANGELOG.md`](CHANGELOG.md), and name the pages of the [documentation](https://halo.lunarlabs.dev/docs) that need updating in the pull request.
+4. When something users or operators see changes, add a line under **Unreleased** in [`CHANGELOG.md`](CHANGELOG.md), and name the pages of the [documentation](https://halo.scala.gg/docs) that need updating in the pull request.
 5. Run the checks above.
 6. In the pull request, explain what changed, why, and how you verified it. Include screenshots for interface changes.
 
@@ -153,12 +153,12 @@ fix: PeekEnrollmentToken ignores links that were already used
 
 ## License
 
-Halo is licensed under the [Apache License 2.0](LICENSE). Contributions are accepted under the same license: inbound equals outbound. Under section 5 of the license, any contribution you intentionally submit for inclusion in Halo is licensed under the Apache License 2.0, without additional terms or conditions. Submit only work that you have the right to license this way.
+Halo is licensed under the [LunarLabs Open Source License (LOSL) 1.0](LICENSE). Contributions are accepted under the same license: inbound equals outbound. Under section 5 of the license, any contribution you intentionally submit for inclusion in Halo is licensed under the LOSL 1.0 unless explicitly agreed otherwise. You keep ownership of your contribution. Submit only work that you have the right to license this way.
 
 ### The React Bits boundary
 
-Two files in `web/src/components/reactbits/`, `CodeSlots.tsx` and `HoldButton.tsx`, come from [React Bits](https://github.com/DavidHDev/react-bits) and are **not** covered by the Apache License 2.0. They are distributed under MIT plus the Commons Clause License Condition v1.0, which is not an OSI-approved license; [NOTICE](NOTICE) lists the details. Keep the boundary intact:
+Two files in `web/src/components/reactbits/`, `CodeSlots.tsx` and `HoldButton.tsx`, come from [React Bits](https://github.com/DavidHDev/react-bits) and are **not** covered by the LOSL 1.0. They are distributed under MIT plus the Commons Clause License Condition v1.0, which adds restrictions the LOSL does not have; [NOTICE](NOTICE) lists the details. Keep the boundary intact:
 
-- Use the two components only through their wrappers, `web/src/components/ui/code-input.tsx` and `web/src/components/ui/hold-to-confirm.tsx`, so a redistributor who needs a fully OSI-licensed tree can replace them.
+- Use the two components only through their wrappers, `web/src/components/ui/code-input.tsx` and `web/src/components/ui/hold-to-confirm.tsx`, so a redistributor who needs the whole tree under the LOSL can replace them.
 - Do not copy more React Bits code into Halo without discussing it in an issue first.
 - Record any other third-party code you bring in, with its license, in [NOTICE](NOTICE).
